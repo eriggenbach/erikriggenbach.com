@@ -1,0 +1,29 @@
+# Caddy config for erikriggenbach.com.
+# Lives on the droplet at /etc/caddy/sites/erikriggenbach.caddy (see scripts/deploy.sh).
+
+erikriggenbach.com {
+	encode zstd gzip
+
+	# Private section, off until set up (see README "Private section").
+	# The password hash lives only on the droplet, never in this repo.
+	# handle_path /private/* {
+	# 	import /srv/erikriggenbach/auth/users.caddy
+	# 	root * /srv/erikriggenbach/private
+	# 	file_server
+	# }
+
+	handle {
+		root * /srv/erikriggenbach/public
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+www.erikriggenbach.com {
+	redir https://erikriggenbach.com{uri} permanent
+}
